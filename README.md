@@ -1,171 +1,104 @@
 # Payment Hub
 
-Hub de integração de pagamentos. Recebe eventos de pagamento de provedores distintos (webhook, CSV via SFTP, fila), normaliza para um formato neutro, aplica regras de negócio e publica o resultado para os demais sistemas.
+Hub de integração de pagamentos. Projeto de estudo e portfólio para praticar o ecossistema Java atual (Spring Boot, Apache Camel, Flyway, RabbitMQ) com **Arquitetura Hexagonal**.
 
-## Sumário
+| | |
+|---|---|
+| Linguagem | Java 21 (LTS) |
+| Framework | Spring Boot 4.1.1 |
+| Integração | Apache Camel 4.22 (LTS) |
+| Arquitetura | Hexagonal (Ports & Adapters) |
+| Estado | Em construção. O core de domínio (PH-1) está em andamento, o restante está planejado (ver [Roadmap](#roadmap)) |
 
-- [Estado atual](#estado-atual)
-- [Problema que resolve](#problema-que-resolve)
-- [Regras de negócio](#regras-de-negócio)
-- [Arquitetura](#arquitetura)
-- [Contrato do caso de uso](#contrato-do-caso-de-uso)
-- [Endpoints](#endpoints)
-- [Stack](#stack)
-- [Infraestrutura local](#infraestrutura-local)
-- [Como executar](#como-executar)
-- [Estrutura do projeto](#estrutura-do-projeto)
-- [Roadmap](#roadmap)
+> **Como ler este documento.** A documentação descreve o alvo arquitetural do projeto. Itens marcados com 🔜 ainda não existem no código, 🚧 estão em andamento e ✅ estão prontos.
 
-## Estado atual
+## O problema que resolve
 
-O projeto está em desenvolvimento. O núcleo de domínio e as portas da aplicação estão implementados (story PH-1, em [docs](./docs/PH-1-dominio-pagamentos.md)). Ainda não existem adaptadores: controller REST, persistência JPA, rotas Camel e mensageria fazem parte das próximas etapas.
+Quem aceita pagamentos costuma trabalhar com vários provedores, e cada um avisa o resultado de um jeito: um chama um webhook HTTP, outro deposita um CSV por SFTP, outro publica numa fila. Sem uma camada de integração, cada canal vira um código diferente, com regras duplicadas e tratamento de falha próprio.
 
-## Problema que resolve
+O **Payment Hub** é essa camada. Ele **recebe** eventos de pagamento por múltiplos canais, **normaliza** tudo para um modelo único, **aplica as regras de negócio**, **persiste** o resultado e **publica um evento** para os demais sistemas.
 
-Cada provedor de pagamento envia eventos em um formato e por um canal diferente, e os mesmos eventos podem chegar mais de uma vez. O hub isola essa variedade em adaptadores e mantém um único núcleo responsável por:
+| Problema | Como o hub resolve |
+|---|---|
+| Canais e formatos diferentes por provedor | Adaptadores de entrada com um mapper por provedor convertem tudo em um único `ReceivePaymentCommand` |
+| Provedores reenviam o mesmo evento | Idempotência por `(provider, externalId)`, garantida no caso de uso e por `UNIQUE` no banco |
+| Regras de negócio espalhadas | Concentradas no domínio (transições de status, política de revisão por valor) |
+| Falhas temporárias de banco, broker ou rede | Retry com backoff e DLQ nas rotas Camel |
+| Acoplamento à tecnologia | Portas e adaptadores: trocar RabbitMQ por Kafka, ou JPA por outra persistência, não altera o core |
 
-- evitar processar duas vezes o mesmo evento (idempotência);
-- representar dinheiro sem erros de arredondamento;
-- decidir automaticamente o que precisa de revisão manual;
-- notificar o restante do ecossistema com um evento padronizado.
+**O que o hub não é.** Não é um gateway de pagamento: não cobra, não captura e não armazena dados de cartão. Ele só recebe e consolida o resultado informado pelos provedores. Também é um projeto de estudo, sem pretensão de uso em produção.
 
-## Regras de negócio
+## Como executar localmente
 
-| Regra                | Descrição                                                                                   |
-| -------------------- | ------------------------------------------------------------------------------------------- |
-| Idempotência         | A chave é `provider` + `externalId`. Um evento repetido devolve o mesmo `paymentId` com `duplicate = true`, sem salvar nem publicar nada novo. |
-| Valor monetário      | `Money` combina `BigDecimal` e `Currency`. Valores com mais casas decimais que a moeda permite são rejeitados, nunca arredondados. |
-| Revisão por valor    | Pagamentos acima de 10.000,00 BRL vão para `UNDER_REVIEW`. Valor igual ao limite é confirmado. Moeda diferente da do limite também vai para revisão. |
-| Ciclo de vida        | `RECEIVED` -> `CONFIRMED`, `FAILED` ou `UNDER_REVIEW`. `UNDER_REVIEW` ainda pode virar `CONFIRMED` ou `FAILED`. `CONFIRMED` e `FAILED` são estados finais. |
-| Erros de domínio     | `InvalidMoneyException`, `InvalidPaymentException` e `IllegalPaymentTransitionException`, todas derivadas de `DomainException`, para que adaptadores as traduzam em respostas adequadas. |
-
-## Arquitetura
-
-Arquitetura hexagonal (ports and adapters), com o núcleo em Java puro.
-
-```
-Adaptadores de entrada (REST, Camel)          Adaptadores de saída (JPA, RabbitMQ)
-              |                                          ^
-              v                                          |
-        ReceivePaymentUseCase  ---- application ----  PaymentRepository
-        (porta de entrada)                             PaymentEventPublisher
-                                                       (portas de saída)
-                                  |
-                                  v
-                     domain: Payment, Money, PaymentId,
-                     PaymentStatus, PaymentReviewPolicy,
-                     PaymentProcessedEvent, exceções
-```
-
-Princípios:
-
-- **Regra de dependência**: as dependências apontam para dentro. `domain` não conhece ninguém; `application` conhece apenas `domain`.
-- **Núcleo sem framework**: nenhuma classe em `domain` ou `application` importa Spring, Jakarta ou Camel. A ligação com o framework fica em adaptadores.
-- **Value objects imutáveis**: `Money` e `PaymentId` são `record`s com validação no construtor.
-- **Entidade com transições controladas**: `Payment` só muda de status por transições válidas definidas em `PaymentStatus`.
-- **Tempo injetado**: `Clock` é passado ao caso de uso, o que permite testes determinísticos.
-- **Testes com fakes em memória**: as portas de saída são substituídas por implementações simples, sem subir o Spring.
-
-Fluxo do caso de uso `ReceivePayment`:
-
-1. Busca um pagamento existente por `provider` e `externalId`; se houver, devolve o resultado com `duplicate = true`.
-2. Converte valor e moeda do comando em `Money`.
-3. Cria o `Payment` em `RECEIVED`.
-4. Consulta `PaymentReviewPolicy` e move para `UNDER_REVIEW` ou `CONFIRMED`.
-5. Salva pelo `PaymentRepository`.
-6. Publica `PaymentProcessedEvent` pelo `PaymentEventPublisher`.
-7. Devolve `ReceivePaymentResult`.
-
-## Contrato do caso de uso
-
-Entrada (`ReceivePaymentCommand`):
-
-| Campo        | Tipo         | Descrição                                   |
-| ------------ | ------------ | ------------------------------------------- |
-| `provider`   | `String`     | Identificador do provedor de pagamento.     |
-| `externalId` | `String`     | Identificador do evento no provedor.        |
-| `amount`     | `BigDecimal` | Valor do pagamento, positivo.               |
-| `currency`   | `String`     | Código ISO 4217, por exemplo `BRL`.         |
-
-Saída (`ReceivePaymentResult`):
-
-| Campo       | Tipo            | Descrição                                           |
-| ----------- | --------------- | --------------------------------------------------- |
-| `paymentId` | `PaymentId`     | Identificador interno do pagamento.                 |
-| `status`    | `PaymentStatus` | Status resultante.                                  |
-| `duplicate` | `boolean`       | `true` quando o evento já havia sido processado.    |
-
-## Endpoints
-
-Nenhum endpoint de negócio foi implementado ainda; o controller REST está previsto para a story PH-3 e este documento deve ser atualizado quando ele existir. O caso de uso acima é o contrato que o controller irá expor.
-
-Endpoints disponíveis por dependências já configuradas:
-
-| Método | Rota                        | Descrição                              |
-| ------ | --------------------------- | -------------------------------------- |
-| GET    | `/actuator/health`          | Saúde da aplicação (Spring Actuator)   |
-| GET    | `/swagger-ui.html`          | Documentação OpenAPI (springdoc)       |
-
-## Stack
-
-| Área            | Tecnologia                                  |
-| --------------- | ------------------------------------------- |
-| Linguagem       | Java 21                                     |
-| Framework       | Spring Boot 4.1                             |
-| Integração      | Apache Camel 4.22 (planejado para as rotas) |
-| Persistência    | PostgreSQL, Spring Data JPA, Flyway         |
-| Mensageria      | RabbitMQ                                    |
-| Mapeamento      | MapStruct, Lombok (apenas em adaptadores)   |
-| Documentação    | springdoc-openapi                           |
-| Testes          | JUnit, Testcontainers                       |
-| Qualidade       | SonarQube (perfil opcional)                 |
-
-## Infraestrutura local
-
-O `docker-compose.yml` sobe as dependências:
-
-| Serviço    | Perfil    | Portas        |
-| ---------- | --------- | ------------- |
-| PostgreSQL 17 | padrão | 5432          |
-| RabbitMQ 4 (com painel) | padrão | 5672, 15672 |
-| Redis 7    | `cache`   | 6379          |
-| SonarQube  | `quality` | 9000          |
+**Pré-requisitos:** JDK 21, Maven 3.9+, Docker com Compose.
 
 ```bash
-docker compose up -d                      # postgres e rabbitmq
-docker compose --profile quality up -d    # inclui o SonarQube
-docker compose --profile cache up -d      # inclui o Redis
+# 1. variáveis de ambiente (credenciais apenas para uso local)
+cp env.example .env
+
+# 2. infraestrutura padrão: PostgreSQL e RabbitMQ
+docker compose -f docker-compose.yml up -d
+
+# 3. opcionais
+docker compose -f docker-compose.yml --profile quality up -d   # SonarQube
+docker compose -f docker-compose.yml --profile cache up -d     # Redis
+
+# 4. build e testes
+mvn clean verify
 ```
 
-## Como executar
+Os testes do core (`domain` e `application`) rodam sem Docker e em milissegundos. Os testes de integração dos adaptadores usarão Testcontainers.
 
-Pré-requisitos: Java 21, Maven (ou o wrapper `./mvnw`) e Docker.
+| Serviço | Endereço | Observação |
+|---|---|---|
+| PostgreSQL | `localhost:5432` | Banco, usuário e senha definidos no `.env` |
+| RabbitMQ (AMQP) | `localhost:5672` | |
+| RabbitMQ (painel) | http://localhost:15672 | Usuário e senha definidos no `.env` |
+| SonarQube | http://localhost:9000 | Login inicial `admin` / `admin`, o Sonar pede para trocar |
+| Redis | `localhost:6379` | Só com o profile `cache` |
+
+**SonarQube no Linux.** O Elasticsearch embutido exige ajustes no kernel do host, senão o container não sobe:
 
 ```bash
-./mvnw test                  # testes
-./mvnw spring-boot:run       # aplicação
-```
-
-## Estrutura do projeto
-
-```
-src/main/java/com/v1/paymenthub/
-  domain/
-    model/        Payment, Money, PaymentId, PaymentStatus
-    policy/       PaymentReviewPolicy
-    event/        PaymentProcessedEvent
-    exception/    DomainException e derivadas
-  application/
-    port/in/      ReceivePaymentUseCase, Command e Result
-    port/out/     PaymentRepository, PaymentEventPublisher
-docs/             especificação das stories
+sudo tee /etc/sysctl.d/99-sonarqube.conf <<'EOF'
+vm.max_map_count=524288
+fs.file-max=131072
+EOF
+sudo sysctl --system
 ```
 
 ## Roadmap
 
-| Story | Escopo                                                           | Situação   |
-| ----- | ---------------------------------------------------------------- | ---------- |
-| PH-1  | Domínio e portas do caso de uso `ReceivePayment`                 | Em andamento (falta o serviço de aplicação e os testes) |
-| PH-2  | Banco de dados, Flyway, JPA e MapStruct                          | Planejada  |
-| PH-3  | Controller REST                                                  | Planejada  |
-| PH-4  | Rotas Camel e RabbitMQ                                           | Planejada  |
+Roteiro em fatias verticais: cada story entrega algo que roda e é testável. Pode mudar ao longo do estudo.
+
+| Story | Entrega | Status |
+|---|---|---|
+| PH-0 | Ambiente local: JDK 21, Docker Compose (Postgres, RabbitMQ, SonarQube, Redis), `pom.xml` com BOM do Camel e MapStruct | ✅ |
+| PH-1 | Domínio puro e caso de uso `ReceivePayment`, com portas e fakes em memória | 🚧 |
+| PH-2 | Persistência: migration Flyway, `PaymentEntity`, MapStruct, `JpaPaymentRepositoryAdapter`, testes com Testcontainers | 🔜 |
+| PH-3 | Entrada HTTP: webhook, validação, `ProblemDetail`, OpenAPI e wiring em `config` | 🔜 |
+| PH-4 | Camel: rota do Provedor A, publisher de eventos no RabbitMQ, retry e DLQ | 🔜 |
+| PH-5 | Provedor B (SFTP e CSV) e Provedor C (fila) | 🔜 |
+| PH-6 | Qualidade: ArchUnit, JaCoCo, Spotless ou Checkstyle, análise no SonarQube | 🔜 |
+| PH-7 | CI com GitHub Actions e Dockerfile multi-stage | 🔜 |
+| PH-8 | Segurança (Spring Security) e observabilidade (Micrometer, Prometheus, Grafana) | 🔜 |
+| PH-9 | Outbox pattern | 🔜 |
+
+## Documentação
+
+| Assunto | Documento | Conteúdo |
+|---|---|---|
+| Arquitetura | [Arquitetura](docs/arquitetura/ARQUITETURA.md) | Hexagonal, camadas, princípios, decisões, limitações e pacotes |
+| | [Mapa do sistema](docs/arquitetura/MAPA_SISTEMA.md) | Visão geral, portas e adaptadores, regra de dependência, classes do core |
+| | [Stack](docs/arquitetura/STACK.md) | Tecnologias e versões, atuais e planejadas |
+| Fluxos | [Fluxos de entrada](docs/fluxos/FLUXOS_ENTRADA.md) | Webhook HTTP, SFTP e fila |
+| | [Processamento](docs/fluxos/PROCESSAMENTO.md) | Caso de uso, ciclo de vida do pagamento e tratamento de erros |
+| Dados | [Banco de dados](docs/dados/BANCO_DE_DADOS.md) | Convenções, Flyway e modelo de dados |
+| Integrações | [Mensageria](docs/integracoes/MENSAGERIA.md) | Convenções de Camel e topologia do RabbitMQ |
+| | [API REST](docs/integracoes/API_REST.md) | Convenções e mapeamento de erros HTTP |
+| Infraestrutura | [Ambiente local](docs/infraestrutura/AMBIENTE_LOCAL.md) | Serviços do Docker Compose e configuração |
+| Padrões | [Código](docs/padroes/CODIGO.md) | Glossário, nomenclatura e regras por camada |
+| | [Testes](docs/padroes/TESTES.md) | Nomes, estrutura, fakes e Testcontainers |
+| | [Git](docs/padroes/GIT.md) | Commits, branches e stories |
+| Stories | [PH-1: domínio de pagamentos](docs/stories/PH-1-dominio-pagamentos.md) | Detalhamento da story em andamento |
+| Apoio | [Referências](docs/REFERENCIAS.md) | Links externos |
