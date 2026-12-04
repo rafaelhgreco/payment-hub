@@ -101,4 +101,5 @@ Roteiro em fatias verticais: cada story entrega algo que roda e é testável. Po
 | | [Testes](docs/padroes/TESTES.md) | Nomes, estrutura, fakes e Testcontainers |
 | | [Git](docs/padroes/GIT.md) | Commits, branches e stories |
 | Stories | [PH-1: domínio de pagamentos](docs/stories/PH-1-dominio-pagamentos.md) | Detalhamento da story em andamento |
+| | [PH-2 a PH-9](docs/stories/README.md) | Índice das próximas stories, uma por arquivo |
 | Apoio | [Referências](docs/REFERENCIAS.md) | Links externos |
