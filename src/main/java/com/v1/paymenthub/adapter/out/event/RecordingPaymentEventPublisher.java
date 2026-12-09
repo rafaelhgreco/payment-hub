@@ -1,4 +1,4 @@
-package com.v1.paymenthub.adapter.out;
+package com.v1.paymenthub.adapter.out.event;
 
 import com.v1.paymenthub.application.port.out.PaymentEventPublisher;
 import com.v1.paymenthub.domain.event.PaymentProcessedEvent;

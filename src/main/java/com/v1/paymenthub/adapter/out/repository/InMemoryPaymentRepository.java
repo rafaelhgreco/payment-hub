@@ -1,4 +1,4 @@
-package com.v1.paymenthub.adapter.out;
+package com.v1.paymenthub.adapter.out.repository;
 
 import com.v1.paymenthub.application.port.out.PaymentRepository;
 import com.v1.paymenthub.domain.model.Payment;

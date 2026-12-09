@@ -4,8 +4,8 @@ import com.v1.paymenthub.application.port.in.ReceivePaymentUseCase;
 import com.v1.paymenthub.application.service.ReceivePaymentService;
 import com.v1.paymenthub.application.port.out.PaymentRepository;
 import com.v1.paymenthub.application.port.out.PaymentEventPublisher;
-import com.v1.paymenthub.adapter.out.InMemoryPaymentRepository;
-import com.v1.paymenthub.adapter.out.RecordingPaymentEventPublisher;
+import com.v1.paymenthub.adapter.out.repository.InMemoryPaymentRepository;
+import com.v1.paymenthub.adapter.out.event.RecordingPaymentEventPublisher;
 import com.v1.paymenthub.domain.policy.PaymentReviewPolicy;
 import com.v1.paymenthub.domain.model.Money;
 
