@@ -21,11 +21,11 @@ public class ReceivePaymentService implements ReceivePaymentUseCase {
     private final PaymentReviewPolicy reviewPolicy;
     private final Clock clock;
 
-
-    public ReceivePaymentService(PaymentRepository repository,
-                                 PaymentEventPublisher publisher,
-                                 PaymentReviewPolicy reviewPolicy,
-                                 Clock clock) {
+    public ReceivePaymentService(
+            PaymentRepository repository,
+            PaymentEventPublisher publisher,
+            PaymentReviewPolicy reviewPolicy,
+            Clock clock) {
         this.repository = Objects.requireNonNull(repository, "repository is required");
         this.publisher = Objects.requireNonNull(publisher, "publisher is required");
         this.reviewPolicy = Objects.requireNonNull(reviewPolicy, "reviewPolicy is required");
@@ -34,8 +34,7 @@ public class ReceivePaymentService implements ReceivePaymentUseCase {
 
     @Override
     public ReceivePaymentResult execute(ReceivePaymentCommand command) {
-        Optional<Payment> existing =
-                repository.findByProviderAndExternalId(command.provider(), command.externalId());
+        Optional<Payment> existing = repository.findByProviderAndExternalId(command.provider(), command.externalId());
         if (existing.isPresent()) {
             Payment payment = existing.get();
             return new ReceivePaymentResult(payment.getId(), payment.getStatus(), true);
