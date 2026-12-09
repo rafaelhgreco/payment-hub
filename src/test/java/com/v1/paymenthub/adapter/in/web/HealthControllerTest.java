@@ -1,6 +1,4 @@
-package com.v1.paymenthub.adapter.in.controller;
-
-import com.v1.paymenthub.adapter.in.controller.HealthController;
+package com.v1.paymenthub.adapter.in.web;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.ResponseEntity;
 
