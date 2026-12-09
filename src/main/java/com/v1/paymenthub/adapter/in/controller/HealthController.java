@@ -1,4 +1,4 @@
-package com.v1.paymenthub.adapter.in;
+package com.v1.paymenthub.adapter.in.controller;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
