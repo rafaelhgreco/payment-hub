@@ -10,4 +10,6 @@ import java.util.UUID;
 public interface SpringDataPaymentRepository extends JpaRepository<PaymentEntity, UUID> {
 
     Optional<PaymentEntity> findByProviderAndExternalId(String provider, String externalId);
+
+    long countByProviderAndExternalId(String provider, String externalId);
 }

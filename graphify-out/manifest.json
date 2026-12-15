@@ -1,0 +1,464 @@
+{
+  "compose.yaml": {
+    "mtime": 1796324147.2787616,
+    "seen": 1797285039.6290245,
+    "ast_hash": "7ac8bdbeaaee65dd86242f6cbd3580c0",
+    "semantic_hash": ""
+  },
+  "docker-compose.yml": {
+    "mtime": 1796324147.2787955,
+    "seen": 1797285039.6290302,
+    "ast_hash": "99de15f6b14491c3364a1b84c2fe339a",
+    "semantic_hash": ""
+  },
+  "mvnw": {
+    "mtime": 1796324147.2788355,
+    "seen": 1797285039.6290329,
+    "ast_hash": "ab50dd89da7da2346b28003352eeeeeb",
+    "semantic_hash": ""
+  },
+  "pom.xml": {
+    "mtime": 1797284804.235759,
+    "seen": 1797285039.6290345,
+    "ast_hash": "8a4b8642aeb0d1a6c414e4aada8ca57c",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/PaymenthubApplication.java": {
+    "mtime": 1797283932.619032,
+    "seen": 1797285039.6290355,
+    "ast_hash": "03b74b095061408552f4d2e7585c31f0",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/infra/config/PaymentHubConfig.java": {
+    "mtime": 1797284804.235759,
+    "seen": 1797285039.629037,
+    "ast_hash": "66a144add46053205cd663c2c0488a20",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/infra/health/HealthController.java": {
+    "mtime": 1797284804.235759,
+    "seen": 1797285039.6290379,
+    "ast_hash": "382f8cf1766fdbb861e8c450c33fb24a",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/merchants/MerchantsConfig.java": {
+    "mtime": 1797284804.235759,
+    "seen": 1797285039.629039,
+    "ast_hash": "162a6251e511cd68f392ecb101b169e0",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/PaymentsConfig.java": {
+    "mtime": 1797284804.235759,
+    "seen": 1797285039.6290402,
+    "ast_hash": "043c4ed81a3e0c18d8eea95279478df2",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/adapter/in/web/PaymentWebhookController.java": {
+    "mtime": 1797284804.2367308,
+    "seen": 1797285039.6290414,
+    "ast_hash": "7302a48bda5e334b80e26a74e046afe0",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/adapter/in/web/PaymentWebhookMapper.java": {
+    "mtime": 1797284804.2368193,
+    "seen": 1797285039.6290426,
+    "ast_hash": "e9e7e65488228815f0fe9a58c927d7a6",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/adapter/in/web/PaymentWebhookRequest.java": {
+    "mtime": 1797284804.2368193,
+    "seen": 1797285039.6290438,
+    "ast_hash": "b222e7be4b1fb3963bee68d28b89869a",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/adapter/in/web/PaymentWebhookResponse.java": {
+    "mtime": 1797284804.2368193,
+    "seen": 1797285039.629045,
+    "ast_hash": "941bb0770c981dc384ec91cbe1b57a75",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/adapter/out/http/MerchantNotifierAdapter.java": {
+    "mtime": 1797284804.2370052,
+    "seen": 1797285039.629046,
+    "ast_hash": "e3028790af88252894d5b16e5e64c808",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/adapter/out/http/NotifyMerchantCommand.java": {
+    "mtime": 1797284804.2370906,
+    "seen": 1797285039.6290472,
+    "ast_hash": "394b9427d0152135e61d42880fef5575",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/adapter/out/http/NotifyMerchantCommandMapper.java": {
+    "mtime": 1797284804.2370906,
+    "seen": 1797285039.629048,
+    "ast_hash": "dd6563f30cd2ee833e08cf4581827b7f",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/adapter/out/persistence/JpaPaymentRepositoryAdapter.java": {
+    "mtime": 1797284804.2370906,
+    "seen": 1797285039.6290493,
+    "ast_hash": "3d852e66624f808078cf7a7ad32cfb9e",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/adapter/out/persistence/PaymentEntity.java": {
+    "mtime": 1797284804.2373066,
+    "seen": 1797285039.62905,
+    "ast_hash": "e6cb7f263b99c8c4ee1a743d9c13e136",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/adapter/out/persistence/PaymentPersistenceMapper.java": {
+    "mtime": 1797284804.2373066,
+    "seen": 1797285039.6290514,
+    "ast_hash": "8638617a29c2a136a276f2dada192299",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/adapter/out/persistence/SpringDataPaymentRepository.java": {
+    "mtime": 1797284804.2373066,
+    "seen": 1797285039.6290524,
+    "ast_hash": "3ef7d67f8a0df727f31262ebba1d43ce",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/application/port/in/ReceivePaymentCommand.java": {
+    "mtime": 1797284804.23749,
+    "seen": 1797285039.6290534,
+    "ast_hash": "9c52b0bc1f3d90dad4f0b2a2daac1324",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/application/port/in/ReceivePaymentResult.java": {
+    "mtime": 1797284804.2375948,
+    "seen": 1797285039.6290545,
+    "ast_hash": "27955e7115a9a44a3e5fd798443873fa",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/application/port/in/ReceivePaymentUseCase.java": {
+    "mtime": 1797284804.2375948,
+    "seen": 1797285039.6290557,
+    "ast_hash": "d525c386206eaf0dc83cde06feab2b2a",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/application/port/out/MerchantNotifier.java": {
+    "mtime": 1797284804.2375948,
+    "seen": 1797285039.6290567,
+    "ast_hash": "b8f2ef3b52bff0e80d6ffbd7725405a8",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/application/port/out/PaymentRepository.java": {
+    "mtime": 1797284804.2377787,
+    "seen": 1797285039.629058,
+    "ast_hash": "1d284dae04912e7a80d9424e7bf9be0d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/application/service/ReceivePaymentService.java": {
+    "mtime": 1797284804.2377787,
+    "seen": 1797285039.6290588,
+    "ast_hash": "3c613e6d09a919acadeacf737bd4f439",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/domain/exception/IllegalPaymentTransitionException.java": {
+    "mtime": 1797284804.2379358,
+    "seen": 1797285039.6290598,
+    "ast_hash": "222e7a836174f56073fb3903205906b6",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/domain/exception/InvalidPaymentException.java": {
+    "mtime": 1797284804.2380815,
+    "seen": 1797285039.6290607,
+    "ast_hash": "9602943ca5842b424d41d45396abe0fb",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/domain/model/Payment.java": {
+    "mtime": 1797284804.2380815,
+    "seen": 1797285039.6290617,
+    "ast_hash": "ca00fc78bb44fbc97414577a9dc2b086",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/domain/model/types/PaymentStatus.java": {
+    "mtime": 1797284804.2383056,
+    "seen": 1797285039.629063,
+    "ast_hash": "dc4a2d51aea9b60470999829bcbea87a",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/payments/domain/policy/PaymentReviewPolicy.java": {
+    "mtime": 1797284804.2383056,
+    "seen": 1797285039.6290638,
+    "ast_hash": "8d1c2146312e7478b24749b04f8e437c",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/modules/providers/ProvidersConfig.java": {
+    "mtime": 1797284804.2383056,
+    "seen": 1797285039.629065,
+    "ast_hash": "337c64f71afb687062eb4bbfa11bb0eb",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/sharedkernel/exception/DomainException.java": {
+    "mtime": 1797284804.238616,
+    "seen": 1797285039.629066,
+    "ast_hash": "b656ecb9ee6afdea0d8fdb74665bd624",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/sharedkernel/exception/InvalidMoneyException.java": {
+    "mtime": 1797284804.2387183,
+    "seen": 1797285039.629067,
+    "ast_hash": "abe0ebed46eea1e379b4829c9af5b86f",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/sharedkernel/model/Money.java": {
+    "mtime": 1797284804.2387183,
+    "seen": 1797285039.6290681,
+    "ast_hash": "5a72ca04903d9b001c953e30c710cdf3",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/sharedkernel/model/Payment.java": {
+    "mtime": 1797284804.2388554,
+    "seen": 1797285039.6290689,
+    "ast_hash": "81940f6f81c4f202b72feadc8ffa63c0",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/sharedkernel/model/PaymentId.java": {
+    "mtime": 1797284804.2388554,
+    "seen": 1797285039.6290698,
+    "ast_hash": "5118f25dca3225a0349ece03d73f7fbf",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/sharedkernel/model/PaymentProcessedEvent.java": {
+    "mtime": 1797284804.2388554,
+    "seen": 1797285039.6290708,
+    "ast_hash": "3ce7e4811927cfd6a324487552bbf2de",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/sharedkernel/types/PaymentStatus.java": {
+    "mtime": 1797284804.2388554,
+    "seen": 1797285039.6290722,
+    "ast_hash": "68397db1a41967f594739bfe8df7a9aa",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/v1/paymenthub/sharedkernel/types/ProviderType.java": {
+    "mtime": 1797284804.2391644,
+    "seen": 1797285039.6290731,
+    "ast_hash": "f9db8e892983f03814501c906bb01884",
+    "semantic_hash": ""
+  },
+  "src/main/resources/application.yaml": {
+    "mtime": 1796324147.2802117,
+    "seen": 1797285039.6290743,
+    "ast_hash": "6e5bc488c3e5b8e71e76d207c67711dc",
+    "semantic_hash": ""
+  },
+  "src/test/java/com/v1/paymenthub/PaymenthubApplicationTests.java": {
+    "mtime": 1797284804.2391644,
+    "seen": 1797285039.6290755,
+    "ast_hash": "c8a9902d6d82de2f1fdff413e64dd565",
+    "semantic_hash": ""
+  },
+  "src/test/java/com/v1/paymenthub/TestPaymenthubApplication.java": {
+    "mtime": 1796324147.2805734,
+    "seen": 1797285039.6290765,
+    "ast_hash": "c0fe97a1c2cb0f1a19bcfb5f8fd38247",
+    "semantic_hash": ""
+  },
+  "src/test/java/com/v1/paymenthub/TestcontainersConfiguration.java": {
+    "mtime": 1797284804.2391644,
+    "seen": 1797285039.629078,
+    "ast_hash": "263fb3e6af5529cd45dd5ef1b2c1acc7",
+    "semantic_hash": ""
+  },
+  "src/test/java/com/v1/paymenthub/modules/payments/application/service/InMemoryPaymentRepository.java": {
+    "mtime": 1797284804.239455,
+    "seen": 1797285039.629079,
+    "ast_hash": "82a3edcd58c60e5a6d862f3a76b3e70f",
+    "semantic_hash": ""
+  },
+  "src/test/java/com/v1/paymenthub/modules/payments/application/service/RecordingMerchantNotifier.java": {
+    "mtime": 1797284804.2395446,
+    "seen": 1797285039.62908,
+    "ast_hash": "1f87180b24a937beb03659c71e93b9df",
+    "semantic_hash": ""
+  },
+  "types/PaymentStatus.java": {
+    "mtime": 1797284804.2395446,
+    "seen": 1797285039.629081,
+    "ast_hash": "7aa0f2e602819ec6ee56825c7a16d3a7",
+    "semantic_hash": ""
+  },
+  "types/ProviderType.java": {
+    "mtime": 1797284804.2396746,
+    "seen": 1797285039.6290822,
+    "ast_hash": "84e42abf386a72cb2b0026a21e15907e",
+    "semantic_hash": ""
+  },
+  "HELP.md": {
+    "mtime": 1796324147.278308,
+    "seen": 1797285039.6290832,
+    "ast_hash": "519344726bb9017856cc901fb0800471",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1796392494.9234188,
+    "seen": 1797285039.629084,
+    "ast_hash": "38efc6252e2aabe99a05156ac722c5c7",
+    "semantic_hash": ""
+  },
+  "docs/REFERENCIAS.md": {
+    "mtime": 1796326544.5232165,
+    "seen": 1797285039.6290853,
+    "ast_hash": "507e4c7a729d32666e8539e55ee6444b",
+    "semantic_hash": ""
+  },
+  "docs/arquitetura/ARQUITETURA.md": {
+    "mtime": 1797284804.235413,
+    "seen": 1797285039.629086,
+    "ast_hash": "9a443c87956e863c22c2dc7907fd8c10",
+    "semantic_hash": ""
+  },
+  "docs/arquitetura/MAPA_SISTEMA.md": {
+    "mtime": 1797284804.235413,
+    "seen": 1797285039.629087,
+    "ast_hash": "338d0db595bc8079c153af961999c04f",
+    "semantic_hash": ""
+  },
+  "docs/arquitetura/MODULAR_STRUCTURE.md": {
+    "mtime": 1797284804.235413,
+    "seen": 1797285039.629088,
+    "ast_hash": "03162576d37927847cea8c8d546e5d0a",
+    "semantic_hash": ""
+  },
+  "docs/arquitetura/MODULE_COMMUNICATION.md": {
+    "mtime": 1797284804.235413,
+    "seen": 1797285039.629089,
+    "ast_hash": "4128c6f0b8a2cb509943693ddb156034",
+    "semantic_hash": ""
+  },
+  "docs/arquitetura/STACK.md": {
+    "mtime": 1796326544.5212657,
+    "seen": 1797285039.6290903,
+    "ast_hash": "301ac5e659b54601e5d9a4946d9279b2",
+    "semantic_hash": ""
+  },
+  "docs/dados/BANCO_DE_DADOS.md": {
+    "mtime": 1796326544.5222795,
+    "seen": 1797285039.6290913,
+    "ast_hash": "90e4ba95c757362a7f2dd6e0f6d3eb61",
+    "semantic_hash": ""
+  },
+  "docs/fluxos/FLUXOS_ENTRADA.md": {
+    "mtime": 1796326544.5219586,
+    "seen": 1797285039.6290925,
+    "ast_hash": "aad163918a05896fcda4f1e42d5f9a28",
+    "semantic_hash": ""
+  },
+  "docs/fluxos/PROCESSAMENTO.md": {
+    "mtime": 1796326544.5221193,
+    "seen": 1797285039.6290934,
+    "ast_hash": "b95848ffe893892a42b48473c5069fa6",
+    "semantic_hash": ""
+  },
+  "docs/infraestrutura/AMBIENTE_LOCAL.md": {
+    "mtime": 1796326544.5226603,
+    "seen": 1797285039.6290944,
+    "ast_hash": "e09c6bf49f1db4ea03bc62bc167963fb",
+    "semantic_hash": ""
+  },
+  "docs/integracoes/API_REST.md": {
+    "mtime": 1796326544.52253,
+    "seen": 1797285039.6290953,
+    "ast_hash": "de314e4666bfc1212b9b175265172136",
+    "semantic_hash": ""
+  },
+  "docs/integracoes/MENSAGERIA.md": {
+    "mtime": 1796326544.5224073,
+    "seen": 1797285039.6290965,
+    "ast_hash": "f005186ac351c99d31a9b9ea27594b3b",
+    "semantic_hash": ""
+  },
+  "docs/padroes/CODIGO.md": {
+    "mtime": 1797284804.235413,
+    "seen": 1797285039.6290977,
+    "ast_hash": "5205813082f8dd53b5740d27d49969e2",
+    "semantic_hash": ""
+  },
+  "docs/padroes/GIT.md": {
+    "mtime": 1796326544.523106,
+    "seen": 1797285039.6290987,
+    "ast_hash": "7e9b962cb62a11307fa6b30e338f0410",
+    "semantic_hash": ""
+  },
+  "docs/padroes/MODULE_TEMPLATE.md": {
+    "mtime": 1797284804.235413,
+    "seen": 1797285039.6290998,
+    "ast_hash": "bb86555875e71861b7f520697ddca7b6",
+    "semantic_hash": ""
+  },
+  "docs/padroes/TESTES.md": {
+    "mtime": 1797284804.235413,
+    "seen": 1797285039.6291008,
+    "ast_hash": "ed1e4b29c08a6325f97becb833fc44ee",
+    "semantic_hash": ""
+  },
+  "docs/stories/APENDICE-AJUSTES.md": {
+    "mtime": 1796392494.9232883,
+    "seen": 1797285039.6291018,
+    "ast_hash": "47ec8df90ff833f6139192278fed0149",
+    "semantic_hash": ""
+  },
+  "docs/stories/PH-1-dominio-pagamentos.md": {
+    "mtime": 1796324147.2788355,
+    "seen": 1797285039.6291032,
+    "ast_hash": "408bd78d2d32810052c973565a1aab86",
+    "semantic_hash": ""
+  },
+  "docs/stories/PH-2-persistencia.md": {
+    "mtime": 1796392494.9215627,
+    "seen": 1797285039.6291041,
+    "ast_hash": "acdb21ba0d5544b655fac979e063249e",
+    "semantic_hash": ""
+  },
+  "docs/stories/PH-3-entrada-http.md": {
+    "mtime": 1796392494.921804,
+    "seen": 1797285039.629105,
+    "ast_hash": "7153717e0334135f36ab4aac413a1374",
+    "semantic_hash": ""
+  },
+  "docs/stories/PH-4-camel-publisher.md": {
+    "mtime": 1796392494.921961,
+    "seen": 1797285039.6291063,
+    "ast_hash": "c9d7d4ae35e678096e4a2692d97925b9",
+    "semantic_hash": ""
+  },
+  "docs/stories/PH-5-provedores-b-c.md": {
+    "mtime": 1796392494.9221056,
+    "seen": 1797285039.6291075,
+    "ast_hash": "66746ef6a4a8a106896403f8e15d5b45",
+    "semantic_hash": ""
+  },
+  "docs/stories/PH-6-qualidade.md": {
+    "mtime": 1796392494.9222226,
+    "seen": 1797285039.6291084,
+    "ast_hash": "38e4b09dae7268f2b9df2882b6a153c4",
+    "semantic_hash": ""
+  },
+  "docs/stories/PH-7-ci-docker.md": {
+    "mtime": 1796392494.9223363,
+    "seen": 1797285039.6291096,
+    "ast_hash": "aa6ef4a5e29367a0e2755efb013035a1",
+    "semantic_hash": ""
+  },
+  "docs/stories/PH-8-seguranca-observabilidade.md": {
+    "mtime": 1796392494.9225273,
+    "seen": 1797285039.6291106,
+    "ast_hash": "6cc4b0bdd5bc154bbf6a5cd470b47d09",
+    "semantic_hash": ""
+  },
+  "docs/stories/PH-9-outbox.md": {
+    "mtime": 1796392494.9227054,
+    "seen": 1797285039.6291115,
+    "ast_hash": "c8d0fdc1e37eff4a71db957ac2121065",
+    "semantic_hash": ""
+  },
+  "docs/stories/README.md": {
+    "mtime": 1796392494.9231913,
+    "seen": 1797285039.6291125,
+    "ast_hash": "d2079eadfa744d0309600ed448dcddde",
+    "semantic_hash": ""
+  }
+}

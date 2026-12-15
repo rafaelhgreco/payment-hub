@@ -33,7 +33,6 @@ public class PaymentsConfig {
     }
 
     @Bean
-    @Primary
     MerchantNotifier merchantNotifier(RestClient.Builder restClientBuilder, NotifyMerchantCommandMapper mapper) {
         return new MerchantNotifierAdapter(restClientBuilder, mapper);
     }

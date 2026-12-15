@@ -2,10 +2,8 @@ package com.v1.paymenthub.modules.payments.adapter.out.http;
 
 import com.v1.paymenthub.modules.payments.application.port.out.MerchantNotifier;
 import com.v1.paymenthub.modules.payments.domain.model.Payment;
-import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
-@Component
 public class MerchantNotifierAdapter implements MerchantNotifier {
 
     private final RestClient restClient;

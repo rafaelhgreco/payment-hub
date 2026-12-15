@@ -4,6 +4,7 @@ import com.v1.paymenthub.modules.payments.application.port.in.ReceivePaymentComm
 import com.v1.paymenthub.modules.payments.application.port.in.ReceivePaymentResult;
 import com.v1.paymenthub.modules.payments.application.port.in.ReceivePaymentUseCase;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -30,7 +31,8 @@ public class PaymentWebhookController {
         
         ReceivePaymentCommand command = mapper.toCommand(provider, request);
         ReceivePaymentResult result = useCase.execute(command);
-        
-        return ResponseEntity.ok(mapper.toResponse(result));
+
+        HttpStatus status = result.duplicate() ? HttpStatus.OK : HttpStatus.CREATED;
+        return ResponseEntity.status(status).body(mapper.toResponse(result));
     }
 }

@@ -1,0 +1,234 @@
+### Payment Hub - Webhooks de Pagamento
+### =================================
+### Coleção de requests para testar o endpoint de recebimento de pagamentos
+### Compatível com: VS Code REST Client, IntelliJ HTTP Client, JetBrains HTTP Client
+
+@baseUrl = http://localhost:8080
+@stripeProvider = stripe
+@mpProvider = mercadopago
+@pgProvider = pagarme
+@contentType = application/json
+
+###
+
+### 1. Health Check
+### Verifica se a aplicação está rodando
+GET {{baseUrl}}/actuator/health
+Accept: application/json
+
+###
+
+### 2. Criar Payment - CONFIRMED (valor < R$ 10.000)
+### Deve retornar status 201 com status CONFIRMED
+POST {{baseUrl}}/webhooks/payments/{{stripeProvider}}
+Content-Type: {{contentType}}
+
+{
+  "externalId": "evt_test_{{$timestamp}}_001",
+  "amount": "100.00",
+  "currency": "BRL"
+}
+
+###
+
+### 3. Testar Idempotência - Mesmo externalId
+### Deve retornar duplicate=true e mesmo paymentId
+POST {{baseUrl}}/webhooks/payments/{{stripeProvider}}
+Content-Type: {{contentType}}
+
+{
+  "externalId": "evt_test_idempotencia_002",
+  "amount": "500.00",
+  "currency": "BRL"
+}
+
+### Repetir exatamente o mesmo request acima para testar idempotência
+POST {{baseUrl}}/webhooks/payments/{{stripeProvider}}
+Content-Type: {{contentType}}
+
+{
+  "externalId": "evt_test_idempotencia_002",
+  "amount": "500.00",
+  "currency": "BRL"
+}
+
+###
+
+### 4. Criar Payment - UNDER_REVIEW (valor > R$ 10.000)
+### Threshold configurado: R$ 10.000,00 (PaymentReviewPolicy)
+POST {{baseUrl}}/webhooks/payments/{{stripeProvider}}
+Content-Type: {{contentType}}
+
+{
+  "externalId": "evt_review_{{$timestamp}}_003",
+  "amount": "15000.00",
+  "currency": "BRL"
+}
+
+###
+
+### 5. Criar Payment - UNDER_REVIEW (Moeda estrangeira - Currency Mismatch)
+### Qualquer moeda diferente de BRL cai em review
+POST {{baseUrl}}/webhooks/payments/{{stripeProvider}}
+Content-Type: {{contentType}}
+
+{
+  "externalId": "evt_usd_{{$timestamp}}_004",
+  "amount": "100.00",
+  "currency": "USD"
+}
+
+###
+
+### 6. Criar Payment - UNDER_REVIEW (EUR)
+POST {{baseUrl}}/webhooks/payments/{{stripeProvider}}
+Content-Type: {{contentType}}
+
+{
+  "externalId": "evt_eur_{{$timestamp}}_005",
+  "amount": "500.00",
+  "currency": "EUR"
+}
+
+###
+
+### 7. Testar Provider Diferente (Mercado Pago)
+### Mesmo externalId mas provider diferente = payment diferente
+POST {{baseUrl}}/webhooks/payments/{{mpProvider}}
+Content-Type: {{contentType}}
+
+{
+  "externalId": "evt_mp_{{$timestamp}}_006",
+  "amount": "200.00",
+  "currency": "BRL"
+}
+
+###
+
+### 8. Testar Provider Diferente (Pagarme)
+POST {{baseUrl}}/webhooks/payments/{{pgProvider}}
+Content-Type: {{contentType}}
+
+{
+  "externalId": "evt_pg_{{$timestamp}}_007",
+  "amount": "750.00",
+  "currency": "BRL"
+}
+
+###
+
+### 9. Validação - Valor Negativo (Deve falhar 400)
+POST {{baseUrl}}/webhooks/payments/{{stripeProvider}}
+Content-Type: {{contentType}}
+
+{
+  "externalId": "evt_invalid_negativo_008",
+  "amount": "-100.00",
+  "currency": "BRL"
+}
+
+###
+
+### 10. Validação - Valor Zero (Deve falhar 400)
+POST {{baseUrl}}/webhooks/payments/{{stripeProvider}}
+Content-Type: {{contentType}}
+
+{
+  "externalId": "evt_invalid_zero_009",
+  "amount": "0",
+  "currency": "BRL"
+}
+
+###
+
+### 11. Validação - ExternalId Vazio (Deve falhar 400)
+POST {{baseUrl}}/webhooks/payments/{{stripeProvider}}
+Content-Type: {{contentType}}
+
+{
+  "externalId": "",
+  "amount": "100.00",
+  "currency": "BRL"
+}
+
+###
+
+### 12. Validação - Currency Vazio (Deve falhar 400)
+POST {{baseUrl}}/webhooks/payments/{{stripeProvider}}
+Content-Type: {{contentType}}
+
+{
+  "externalId": "evt_invalid_currency_010",
+  "amount": "100.00",
+  "currency": ""
+}
+
+###
+
+### 13. Validação - Amount Ausente (Deve falhar 400)
+POST {{baseUrl}}/webhooks/payments/{{stripeProvider}}
+Content-Type: {{contentType}}
+
+{
+  "externalId": "evt_invalid_no_amount_011",
+  "currency": "BRL"
+}
+
+###
+
+### 14. Fluxo Completo - Múltiplos Pagamentos Sequenciais
+### Simula lote de pagamentos do provider Stripe
+
+### Pagamento 1 - Pequeno (CONFIRMED)
+POST {{baseUrl}}/webhooks/payments/{{stripeProvider}}
+Content-Type: {{contentType}}
+
+{
+  "externalId": "evt_batch_001",
+  "amount": "50.00",
+  "currency": "BRL"
+}
+
+### Pagamento 2 - Médio (CONFIRMED)
+POST {{baseUrl}}/webhooks/payments/{{stripeProvider}}
+Content-Type: {{contentType}}
+
+{
+  "externalId": "evt_batch_002",
+  "amount": "5000.00",
+  "currency": "BRL"
+}
+
+### Pagamento 3 - Grande (UNDER_REVIEW)
+POST {{baseUrl}}/webhooks/payments/{{stripeProvider}}
+Content-Type: {{contentType}}
+
+{
+  "externalId": "evt_batch_003",
+  "amount": "25000.00",
+  "currency": "BRL"
+}
+
+### Pagamento 4 - Internacional (UNDER_REVIEW)
+POST {{baseUrl}}/webhooks/payments/{{stripeProvider}}
+Content-Type: {{contentType}}
+
+{
+  "externalId": "evt_batch_004",
+  "amount": "100.00",
+  "currency": "USD"
+}
+
+###
+
+### 15. Consultar Health Readiness (Verifica DB conectado)
+GET {{baseUrl}}/actuator/health/readiness
+Accept: application/json
+
+###
+
+### 16. Consultar Health Liveness
+GET {{baseUrl}}/actuator/health/liveness
+Accept: application/json
+
+###
